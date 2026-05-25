@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-navy-950 text-gray-100 font-sans;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-navy-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-navy-600 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-cyan-400;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-navy-800 border border-navy-600 rounded-xl;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+  
+  .btn-primary {
+    @apply bg-cyan-400 text-navy-950 font-semibold px-5 py-2.5 rounded-lg text-sm
+           hover:bg-cyan-500 active:scale-95 transition-all duration-150 flex items-center gap-2;
+  }
+  
+  .btn-ghost {
+    @apply text-gray-400 hover:text-gray-100 px-3 py-2 rounded-lg text-sm
+           hover:bg-navy-700 transition-all duration-150 flex items-center gap-2;
+  }
+  
+  .btn-outline {
+    @apply border border-navy-600 text-gray-300 hover:border-cyan-400 hover:text-cyan-400
+           px-4 py-2 rounded-lg text-sm transition-all duration-150 flex items-center gap-2;
+  }
+  
+  .badge-critical {
+    @apply bg-red-500/20 text-red-400 border border-red-500/30 text-xs font-semibold px-2 py-0.5 rounded-full uppercase tracking-wide;
+  }
+  .badge-high {
+    @apply bg-orange-500/20 text-orange-400 border border-orange-500/30 text-xs font-semibold px-2 py-0.5 rounded-full uppercase tracking-wide;
+  }
+  .badge-medium {
+    @apply bg-amber-500/20 text-amber-400 border border-amber-500/30 text-xs font-semibold px-2 py-0.5 rounded-full uppercase tracking-wide;
+  }
+  .badge-low {
+    @apply bg-blue-500/20 text-blue-400 border border-blue-500/30 text-xs font-semibold px-2 py-0.5 rounded-full uppercase tracking-wide;
+  }
+  .badge-must {
+    @apply bg-red-500/20 text-red-400 border border-red-500/30 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase;
+  }
+  .badge-recommended {
+    @apply bg-amber-500/20 text-amber-400 border border-amber-500/30 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase;
+  }
+  .badge-optional {
+    @apply bg-blue-500/20 text-blue-400 border border-blue-500/30 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase;
+  }
+  
+  .shimmer-line {
+    background: linear-gradient(90deg, #1E2D45 25%, #243450 50%, #1E2D45 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    @apply rounded;
+  }
+  
+  .tab-button {
+    @apply px-4 py-2.5 text-sm font-medium text-gray-400 border-b-2 border-transparent
+           hover:text-gray-200 transition-all duration-200 whitespace-nowrap;
+  }
+  
+  .tab-button.active {
+    @apply text-cyan-400 border-cyan-400;
+  }
+  
+  .code-block {
+    @apply font-mono text-sm bg-navy-900 border border-navy-600 rounded-lg p-4 overflow-x-auto;
+  }
+  
+  .plan-node {
+    @apply relative bg-navy-800 border border-navy-600 rounded-lg p-3 text-xs transition-all;
+    min-width: 160px;
+  }
+  
+  .plan-node.bottleneck {
+    @apply border-red-500;
+    box-shadow: 0 0 12px rgba(239,68,68,0.3);
+    animation: pulse-border 2s infinite;
+  }
+
+  @keyframes pulse-border {
+    0%, 100% { box-shadow: 0 0 8px rgba(239,68,68,0.3); }
+    50% { box-shadow: 0 0 20px rgba(239,68,68,0.6); }
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #00D4FF, #10B981);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .border-gradient {
+    border-image: linear-gradient(135deg, #00D4FF, #10B981) 1;
+  }
+  
+  .glow-cyan {
+    box-shadow: 0 0 20px rgba(0,212,255,0.2);
+  }
+  
+  .glow-cyan-strong {
+    box-shadow: 0 0 40px rgba(0,212,255,0.4);
+  }
+}
+
+/* Monaco editor customization */
+.monaco-editor-container {
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+/* Typing animation for AI output */
+@keyframes typing-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.typing-cursor::after {
+  content: '|';
+  animation: typing-cursor 1s infinite;
+  color: #00D4FF;
+}
+
+/* Stagger animation for list items */
+.stagger-item {
+  opacity: 0;
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.stagger-item:nth-child(1) { animation-delay: 0ms; }
+.stagger-item:nth-child(2) { animation-delay: 80ms; }
+.stagger-item:nth-child(3) { animation-delay: 160ms; }
+.stagger-item:nth-child(4) { animation-delay: 240ms; }
+.stagger-item:nth-child(5) { animation-delay: 320ms; }
+.stagger-item:nth-child(6) { animation-delay: 400ms; }
