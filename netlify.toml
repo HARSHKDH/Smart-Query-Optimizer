@@ -1,0 +1,27 @@
+# Netlify build configuration.
+#
+# No VITE_GEMINI_API_KEY is set here on purpose. Vite inlines every VITE_*
+# variable into the client bundle at build time, so setting a key would publish
+# it to anyone who opens the site. QuerySense asks each visitor for their own
+# Gemini key and stores it in sessionStorage instead.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# A single-page app: every route must fall through to index.html, otherwise a
+# refresh on any path returns a 404 from the static host.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
