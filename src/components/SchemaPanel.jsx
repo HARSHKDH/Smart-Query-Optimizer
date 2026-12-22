@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Database, Key, Table2, Tag, ChevronDown, ChevronRight, AlertCircle, Sparkles, Loader2 } from 'lucide-react';
+import { Database, Table2, Tag, ChevronDown, ChevronRight, AlertCircle, Sparkles, Loader2 } from 'lucide-react';
 import { parseSchema } from '../utils/parseSchema';
 import { SCHEMA_TEMPLATES } from '../utils/examples';
 
@@ -13,7 +13,6 @@ export default function SchemaPanel({
   hasApiKey,
 }) {
   const [templateOpen, setTemplateOpen] = useState(false);
-  const [expanded, setExpanded] = useState(true);
   
   const parsedTables = (() => {
     try { return parseSchema(schemaInput); } 

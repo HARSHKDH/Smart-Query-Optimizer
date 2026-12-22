@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback } from 'react';
 import Header from './components/Header';
 import SchemaPanel from './components/SchemaPanel';
 import EditorPanel from './components/EditorPanel';
@@ -22,7 +22,7 @@ export default function App() {
   const [sql, setSql] = useState(DEFAULT_SQL);
   const [schema, setSchema] = useState('');
   const [dialect, setDialect] = useState('MySQL');
-  const [apiKey, setApiKey] = useState('');
+  const [apiKey, setApiKey] = useState(() => sessionStorage.getItem('qs_api_key') || '');
   const [historyOpen, setHistoryOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
@@ -41,16 +41,6 @@ export default function App() {
     clearHistory,
     setError,
   } = useQueryAnalysis();
-
-  // Load API key from session on mount
-  useEffect(() => {
-    const stored = sessionStorage.getItem('qs_api_key');
-    if (stored) {
-      setApiKey(stored);
-    } else if (import.meta.env.VITE_GEMINI_API_KEY) {
-      setApiKey(import.meta.env.VITE_GEMINI_API_KEY);
-    }
-  }, []);
 
   const handleAnalyze = useCallback(() => {
     if (!sql.trim()) {
@@ -75,7 +65,7 @@ export default function App() {
     try {
       const generatedSchema = await autoDetectSchema({ sql, dialect, apiKey });
       setSchema(generatedSchema);
-    } catch (err) {
+    } catch {
       // Handled inside helper or show alert/toast
     }
   }, [sql, dialect, apiKey, autoDetectSchema]);
@@ -161,7 +151,6 @@ export default function App() {
       {settingsOpen && (
         <SettingsModal
           apiKey={apiKey}
-          isSystemKey={!!import.meta.env.VITE_GEMINI_API_KEY && !sessionStorage.getItem('qs_api_key')}
           onSave={(key) => { setApiKey(key); }}
           onClose={() => setSettingsOpen(false)}
         />
@@ -175,8 +164,8 @@ function StatusBar({ dialect, analysisTime, tokenUsage, apiKey, loading }) {
     <div className="h-8 bg-navy-900 border-t border-navy-700 flex items-center px-4 gap-4 text-[11px] text-gray-500 flex-shrink-0">
       {/* Live indicator */}
       <div className="flex items-center gap-1.5">
-        <span className={`w-1.5 h-1.5 rounded-full ${apiKey ? 'bg-emerald-400 animate-pulse' : 'bg-red-400'}`} />
-        <span>{apiKey ? 'Gemini API Connected' : 'No API Key — Add in Settings'}</span>
+        <span className={`w-1.5 h-1.5 rounded-full ${apiKey ? 'bg-amber-400' : 'bg-red-400'}`} />
+        <span>{apiKey ? 'Gemini key set (not verified)' : 'No API Key — Add in Settings'}</span>
       </div>
 
       <div className="h-3 w-px bg-navy-700" />

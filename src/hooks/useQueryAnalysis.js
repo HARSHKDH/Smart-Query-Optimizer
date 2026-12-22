@@ -1,6 +1,16 @@
 import { useState, useCallback, useRef } from 'react';
 import { buildPrompt, SYSTEM_PROMPT } from '../utils/buildPrompt';
 
+const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
+
+function apiError(status) {
+  if (status === 401 || status === 403) return 'Gemini denied access. Check your key, model access and project restrictions in Google AI Studio.';
+  if (status === 429) return 'Gemini quota or rate limit reached. Check your free-tier quota and retry later.';
+  if (status === 400) return 'Gemini rejected the request. Check your API key and request settings.';
+  if (status === 404) return 'The configured Gemini model is unavailable for this API key.';
+  return `Gemini request failed (HTTP ${status}). Try again later.`;
+}
+
 const LOADING_MESSAGES = [
   'Parsing query structure...',
   'Detecting bottlenecks...',
@@ -49,6 +59,8 @@ export function useQueryAnalysis() {
     setLoading(true);
     setError(null);
     setAnalysis(null);
+    setAnalysisTime(null);
+    setTokenUsage(null);
     startLoadingMessages();
 
     const startTime = Date.now();
@@ -56,10 +68,11 @@ export function useQueryAnalysis() {
     try {
       const userMessage = buildPrompt({ sql, schema, dialect });
 
-      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+      const response = await fetch(GEMINI_ENDPOINT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey.trim(),
         },
         body: JSON.stringify({
           systemInstruction: {
@@ -81,14 +94,7 @@ export function useQueryAnalysis() {
       setAnalysisTime(elapsed);
 
       if (!response.ok) {
-        const errData = await response.json().catch(() => ({}));
-        if (response.status === 429) {
-          throw new Error('Rate limit reached. Please wait 30 seconds and try again.');
-        }
-        if (response.status === 400) {
-          throw new Error(errData?.error?.message || 'Invalid API key or bad request. Please check your Gemini API key.');
-        }
-        throw new Error(errData?.error?.message || `API error: ${response.status}`);
+        throw new Error(apiError(response.status));
       }
 
       const data = await response.json();
@@ -106,9 +112,12 @@ export function useQueryAnalysis() {
       let result;
       try {
         result = JSON.parse(clean);
-      } catch (parseErr) {
-        console.error('Parse error. Raw response:', rawText);
-        throw new Error(`JSON parsing failed. Raw response saved to console. ${parseErr.message}`);
+      } catch {
+        throw new Error('Gemini returned invalid JSON. Please retry.');
+      }
+      if (!result || !Number.isFinite(result.performance_score) ||
+          !Array.isArray(result.bottlenecks) || !Array.isArray(result.index_recommendations)) {
+        throw new Error('Gemini returned an incomplete analysis. Please retry.');
       }
 
       setAnalysis(result);
@@ -163,10 +172,11 @@ ${dialect}
 
 Respond ONLY with the raw CREATE TABLE SQL statements. Do not wrap in markdown code blocks, do not write explanations or comments.`;
 
-      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+      const response = await fetch(GEMINI_ENDPOINT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey.trim(),
         },
         body: JSON.stringify({
           contents: [
@@ -179,7 +189,7 @@ Respond ONLY with the raw CREATE TABLE SQL statements. Do not wrap in markdown c
       });
 
       if (!response.ok) {
-        throw new Error('Failed to generate schema. Please check API key/limit.');
+        throw new Error(apiError(response.status));
       }
 
       const data = await response.json();
@@ -191,6 +201,7 @@ Respond ONLY with the raw CREATE TABLE SQL statements. Do not wrap in markdown c
         .replace(/\s*```\s*$/, '')
         .trim();
 
+      if (!clean) throw new Error('Gemini returned an empty schema. Please retry.');
       setSchemaLoading(false);
       return clean;
     } catch (err) {

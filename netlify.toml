@@ -10,7 +10,7 @@
   publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "22"
 
 # A single-page app: every route must fall through to index.html, otherwise a
 # refresh on any path returns a 404 from the static host.

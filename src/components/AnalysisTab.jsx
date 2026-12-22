@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   CheckCircle2, XCircle, AlertTriangle, AlertOctagon, Info,
   TrendingDown, Search, Link, BookOpen, Zap, ChevronDown, ChevronRight

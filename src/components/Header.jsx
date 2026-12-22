@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Database, History, Settings, Cpu, ChevronDown } from 'lucide-react';
+import { Database, History, Settings, ChevronDown } from 'lucide-react';
 import { DIALECTS } from '../utils/examples';
 
 // Inline SVG Brain Circuit Logo
@@ -88,11 +88,11 @@ export default function Header({
       <div className="flex items-center gap-1">
         {/* API Key indicator */}
         <div className={`flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-full border ${
-          apiKey ? 'text-emerald-400 border-emerald-400/30 bg-emerald-400/10' 
+          apiKey ? 'text-emerald-400 border-emerald-400/30 bg-amber-400/10' 
                  : 'text-red-400 border-red-400/30 bg-red-400/10'
         }`}>
-          <span className={`w-1.5 h-1.5 rounded-full ${apiKey ? 'bg-emerald-400' : 'bg-red-400'} animate-pulse`} />
-          {apiKey ? 'API Connected' : 'No API Key'}
+          <span className={`w-1.5 h-1.5 rounded-full ${apiKey ? 'bg-amber-400' : 'bg-red-400'} animate-pulse`} />
+          {apiKey ? 'API key set' : 'No API Key'}
         </div>
 
         <button

@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend as ChartLegend,
   ResponsiveContainer, RadarChart, Radar, PolarGrid, PolarAngleAxis, PolarRadiusAxis
@@ -39,20 +38,11 @@ const CustomTooltip = ({ active, payload, label }) => {
   );
 };
 
-// Radar chart for multi-axis scoring
-const RADAR_AXES = [
-  { key: 'index_usage', label: 'Index Usage' },
-  { key: 'join_efficiency', label: 'Join Efficiency' },
-  { key: 'predicate_quality', label: 'Predicate Quality' },
-  { key: 'selectivity', label: 'Selectivity' },
-  { key: 'aggregation', label: 'Aggregation' },
-  { key: 'subquery_structure', label: 'Subquery Structure' },
-];
+
 
 function deriveRadarScores(analysis) {
   const score = analysis.performance_score || 0;
   const bottlenecks = analysis.bottlenecks || [];
-  const recs = analysis.index_recommendations || [];
   const practices = analysis.best_practices || [];
 
   // Derive axis scores from the available data
@@ -73,11 +63,6 @@ function deriveRadarScores(analysis) {
 }
 
 export default function PredictionTab({ analysis }) {
-  const [animKey, setAnimKey] = useState(0);
-
-  useEffect(() => {
-    setAnimKey(k => k + 1);
-  }, [analysis]);
 
   if (!analysis) return null;
 
@@ -117,7 +102,7 @@ export default function PredictionTab({ analysis }) {
         <div className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-4">
           Performance Prediction (ms)
         </div>
-        <ResponsiveContainer width="100%" height={240} key={animKey}>
+        <ResponsiveContainer width="100%" height={240}>
           <LineChart data={chartData} margin={{ top: 5, right: 20, bottom: 5, left: 10 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#1E2D45" />
             <XAxis

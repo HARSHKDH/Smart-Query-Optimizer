@@ -1,17 +1,12 @@
 import { useState, useEffect } from 'react';
 import { X, Key, Eye, EyeOff, Save, AlertCircle, ExternalLink } from 'lucide-react';
 
-export default function SettingsModal({ apiKey, isSystemKey, onSave, onClose }) {
-  const [key, setKey] = useState(isSystemKey ? '••••••••••••••••••••••••••••••••••••' : apiKey || '');
+export default function SettingsModal({ apiKey, onSave, onClose }) {
+  const [key, setKey] = useState(apiKey || '');
   const [show, setShow] = useState(false);
   const [saved, setSaved] = useState(false);
-  const [isEditingSystemKey, setIsEditingSystemKey] = useState(false);
 
   useEffect(() => {
-    // Try loading from sessionStorage
-    const stored = sessionStorage.getItem('qs_api_key');
-    if (stored && !apiKey) setKey(stored);
-
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
     };
@@ -19,29 +14,11 @@ export default function SettingsModal({ apiKey, isSystemKey, onSave, onClose }) 
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [apiKey, onClose]);
 
-  const handleChange = (e) => {
-    const val = e.target.value;
-    if (isSystemKey && !isEditingSystemKey) {
-      setIsEditingSystemKey(true);
-      setKey(val.replace(/•/g, ''));
-    } else {
-      setKey(val);
-    }
-  };
-
   const handleSave = () => {
-    if (isSystemKey && !isEditingSystemKey) {
-      // User did not modify the system key mask, keep using env key
-      sessionStorage.removeItem('qs_api_key');
-      onSave(import.meta.env.VITE_GEMINI_API_KEY || '');
-    } else {
-      onSave(key);
-      if (key.trim()) {
-        sessionStorage.setItem('qs_api_key', key);
-      } else {
-        sessionStorage.removeItem('qs_api_key');
-      }
-    }
+    const value = key.trim();
+    if (value) sessionStorage.setItem('qs_api_key', value);
+    else sessionStorage.removeItem('qs_api_key');
+    onSave(value);
     setSaved(true);
     setTimeout(() => {
       setSaved(false);
@@ -71,35 +48,29 @@ export default function SettingsModal({ apiKey, isSystemKey, onSave, onClose }) 
         {/* Body */}
         <div className="p-5 space-y-4">
           <div>
-            <label className="text-xs font-semibold text-gray-400 uppercase tracking-wide block mb-2">
+            <label htmlFor="api-key-input" className="text-xs font-semibold text-gray-400 uppercase tracking-wide block mb-2">
               Gemini API Key
             </label>
             <div className="relative">
               <input
                 id="api-key-input"
-                type={(isSystemKey && !isEditingSystemKey) ? 'password' : (show ? 'text' : 'password')}
+                type={show ? 'text' : 'password'}
                 value={key}
-                onChange={handleChange}
+                onChange={e => setKey(e.target.value)}
                 placeholder="AIzaSy..."
                 className="w-full bg-navy-900 border border-navy-600 rounded-lg px-3 py-2.5 pr-20 text-sm font-mono text-gray-200 placeholder-gray-600 focus:outline-none focus:border-cyan-400 transition-colors"
               />
               <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5 select-none">
-                {isSystemKey && !isEditingSystemKey ? (
-                  <span className="text-[10px] bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 px-2 py-0.5 rounded flex items-center gap-1">
-                    🔒 Env Active
-                  </span>
-                ) : (
                   <button
                     onClick={() => setShow(v => !v)}
                     className="text-gray-500 hover:text-gray-300 transition-colors p-1"
                   >
                     {show ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
-                )}
               </div>
             </div>
             <p className="text-[11px] text-gray-600 mt-1.5">
-              Your key is stored in sessionStorage only — never sent anywhere except Google API servers
+              Your key is saved for this browser session and sent to Google with your SQL.
             </p>
           </div>
 
@@ -107,8 +78,7 @@ export default function SettingsModal({ apiKey, isSystemKey, onSave, onClose }) 
           <div className="bg-amber-500/10 border border-amber-500/20 rounded-lg p-3 flex items-start gap-2">
             <AlertCircle className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
             <div className="text-xs text-amber-300">
-              <span className="font-semibold">Direct browser API calls</span> — for local/hackathon use only. 
-              In production, proxy requests through your backend.
+              <span className="font-semibold">Direct browser API calls</span> — use your own free-tier key. Do not enter sensitive SQL or a paid-project key. Quotas and provider availability vary.
             </div>
           </div>
 
