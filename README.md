@@ -17,7 +17,7 @@
 *   **🔀 Multi-Dialect Support:** Tailors its optimization logic and generated SQL syntax specifically for **MySQL**, **PostgreSQL**, **SQLite**, **MS SQL Server**, or **Oracle**.
 *   **💻 Interactive Monaco Editor:** Code with confidence using auto-formatting, SQL syntax highlighting, and responsive inputs.
 *   **📊 Performance Dashboard:** Dynamic execution cost charts, comparative speedup metrics, performance grades, and impact metrics.
-*   **🔑 Secure Key Management:** Session-based API key caching with secure, environment-aware masking to prevent sensitive token exposure in shared setups.
+*   **🔑 Secure Key Management:** Bring your own Gemini key, stored only for the browser session. Never embed a shared key in the build.
 *   **⏳ Local History & Restore:** Tracks analyzed queries, optimized performance scores, and lets you restore any previous version with a single click.
 
 ---
@@ -102,13 +102,8 @@ Follow these instructions to get a copy of the project running on your local mac
     npm install
     ```
 
-3.  **Configure environment variables:**
-    Create a `.env` file in the root directory:
-    ```env
-    # Add your Google Gemini API Key here (Required for optimization features)
-    VITE_GEMINI_API_KEY=your_gemini_api_key_here
-    ```
-    *Note: You can get a free API key from the [Google AI Studio](https://aistudio.google.com/).*
+3.  **Configure your API key:**
+    Open Settings in the running app and enter your own eligible free-tier Gemini key from [Google AI Studio](https://aistudio.google.com/). Never put a key into a VITE_ environment variable. AI analysis requires provider access and available quota; SQL formatting works without a key. Do not send confidential SQL.
 
 4.  **Run in Development mode:**
     ```bash

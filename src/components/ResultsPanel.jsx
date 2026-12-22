@@ -14,14 +14,7 @@ const TABS = [
   { id: 'prediction', label: 'Prediction', icon: TrendingUp },
 ];
 
-const LOADING_STAGES = [
-  { icon: '🧠', label: 'Parsing query structure...' },
-  { icon: '🔍', label: 'Detecting bottlenecks...' },
-  { icon: '⚡', label: 'Simulating execution plan...' },
-  { icon: '✨', label: 'Generating optimized SQL...' },
-  { icon: '📊', label: 'Predicting performance impact...' },
-  { icon: '📋', label: 'Compiling recommendations...' },
-];
+
 
 function LoadingState({ message }) {
   return (

@@ -46,7 +46,6 @@ const INDEX_TYPE_ICONS = {
 };
 
 function IndexCard({ rec, idx }) {
-  const [open, setOpen] = useState(false);
   const [safetyOpen, setSafetyOpen] = useState(false);
   const cfg = PRIORITY_CONFIG[rec.priority] || PRIORITY_CONFIG.optional;
 

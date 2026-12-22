@@ -15,19 +15,19 @@ export default function EditorPanel({
   onAnalyze,
   loading,
 }) {
-  const editorRef = useRef(null);
+  const analyzeRef = useRef(onAnalyze);
+  useEffect(() => { analyzeRef.current = onAnalyze; }, [onAnalyze]);
   const [examplesOpen, setExamplesOpen] = useState(false);
-  const [lineCount, setLineCount] = useState(1);
-  const [charCount, setCharCount] = useState(0);
+  const lineCount = sql.split("\n").length;
+  const charCount = sql.length;
   const [copied, setCopied] = useState(false);
 
-  const handleEditorMount = (editor) => {
-    editorRef.current = editor;
+  const handleEditorMount = (editor, monaco) => {
 
     // Ctrl+Enter to analyze
     editor.addCommand(
       monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter,
-      () => { onAnalyze(); }
+      () => { analyzeRef.current(); }
     );
   };
 
@@ -65,10 +65,6 @@ export default function EditorPanel({
     setExamplesOpen(false);
   };
 
-  useEffect(() => {
-    setCharCount(sql.length);
-    setLineCount(sql.split('\n').length);
-  }, [sql]);
 
   return (
     <div className="flex flex-col h-full overflow-hidden">
