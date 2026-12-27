@@ -2,6 +2,8 @@
 
 ## Quick review
 
+**[Open the live QuerySense demo](https://harshkdh.github.io/Smart-Query-Optimizer/)** — Try the built-in SQL examples, dialect selector, and local formatting. Gemini-powered analysis requires your own eligible key. No key is embedded in the published site.
+
 [![CI](https://github.com/HARSHKDH/Smart-Query-Optimizer/actions/workflows/ci.yml/badge.svg)](https://github.com/HARSHKDH/Smart-Query-Optimizer/actions/workflows/ci.yml) · [Workflow results and preview artifacts](https://github.com/HARSHKDH/Smart-Query-Optimizer/actions/workflows/ci.yml) · [Author portfolio](https://harshkdh.github.io/)
 
 **Verification:** Vitest unit tests and frontend production build.
