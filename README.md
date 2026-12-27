@@ -1,12 +1,12 @@
 # 🔍 QuerySense SQL Optimizer
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Vite](https://img.shields.io/badge/Vite-6.x-646CFF?logo=vite)](https://vite.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8.x-646CFF?logo=vite)](https://vite.dev/)
 [![React](https://img.shields.io/badge/React-19.x-61DAFB?logo=react)](https://react.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.x-38B2AC?logo=tailwind-css)](https://tailwindcss.com/)
 [![Gemini API](https://img.shields.io/badge/Gemini_AI-2.5_Flash-FA6B05?logo=google-gemini)](https://aistudio.google.com/)
 
-**QuerySense** is a premium, AI-powered SQL query optimizer designed to analyze, debug, rewrite, and optimize database queries in real-time. By leveraging Google's Gemini 2.5 Flash model, QuerySense automatically identifies database bottlenecks, explains execution plans, suggests index optimizations, and provides highly-tuned refactored SQL queries for different database dialects.
+**QuerySense** is an AI-assisted SQL analysis and optimization prototype that suggests query rewrites, indexes and explanations. By leveraging Google's Gemini 2.5 Flash model, QuerySense automatically identifies database bottlenecks, explains execution plans, suggests index optimizations, and provides highly-tuned refactored SQL queries for different database dialects.
 
 ---
 
@@ -86,7 +86,7 @@ Follow these instructions to get a copy of the project running on your local mac
 
 ### Prerequisites
 
-*   Node.js (v18.x or higher)
+*   Node.js 22.12+ (recommended for the current Vite version)
 *   npm (v9.x or higher)
 
 ### Setup & Installation
@@ -133,3 +133,10 @@ Follow these instructions to get a copy of the project running on your local mac
 ## 📄 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+
+## How to evaluate a suggestion
+
+QuerySense generates estimates and suggestions rather than measuring a live database. Compare results for the original and rewritten SQL on representative non-production data; use the database's native `EXPLAIN` or `EXPLAIN ANALYZE` and compare semantics before adopting a rewrite. Never submit confidential queries or schema data.
+
+Run `npm test`, `npm run lint`, and `npm run build` to verify the local project. These commands are declared in the package manifest; results depend on your environment.
