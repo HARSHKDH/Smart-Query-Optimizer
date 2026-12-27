@@ -8,6 +8,12 @@
 
 **Demo scope:** SQL editor preview; AI optimization requires your own Gemini API key. Predicted performance is not a measured database benchmark. When a preview job succeeds, its screenshot is available under the workflow run’s Artifacts section.
 
+### Application screenshot
+
+![QuerySense SQL editor in a browser](docs/screenshots/querysense.jpg)
+
+Actual browser capture from [this successful CI run](https://github.com/HARSHKDH/Smart-Query-Optimizer/actions/runs/52137300642); no API key was used.
+
 ### Reproduce locally
 
 Requirements: Node.js 22. Run from the repository root; see the detailed setup below for environment variables and backend configuration.
