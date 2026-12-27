@@ -1,5 +1,25 @@
 # 🔍 QuerySense SQL Optimizer
 
+## Quick review
+
+[![CI](https://github.com/HARSHKDH/Smart-Query-Optimizer/actions/workflows/ci.yml/badge.svg)](https://github.com/HARSHKDH/Smart-Query-Optimizer/actions/workflows/ci.yml) · [Workflow results and preview artifacts](https://github.com/HARSHKDH/Smart-Query-Optimizer/actions/workflows/ci.yml) · [Author portfolio](https://harshkdh.github.io/)
+
+**Verification:** Vitest unit tests and frontend production build.
+
+**Demo scope:** SQL editor preview; AI optimization requires your own Gemini API key. Predicted performance is not a measured database benchmark. When a preview job succeeds, its screenshot is available under the workflow run’s Artifacts section.
+
+### Reproduce locally
+
+Requirements: Node.js 22. Run from the repository root; see the detailed setup below for environment variables and backend configuration.
+
+```bash
+npm ci
+npm test
+npm run build
+npm run dev
+```
+
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Vite](https://img.shields.io/badge/Vite-8.x-646CFF?logo=vite)](https://vite.dev/)
 [![React](https://img.shields.io/badge/React-19.x-61DAFB?logo=react)](https://react.dev/)
